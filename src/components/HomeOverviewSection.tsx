@@ -1,185 +1,232 @@
 import React from 'react';
-import { TableScene } from './Illustrations';
-import { PrimaryButton, Reveal, TextLink, FictionNote } from './ui';
+import { ArrowRight, BookOpen, Compass, Flame, Footprints, Feather, ShieldCheck } from 'lucide-react';
+import { GroundingLog } from '../types';
 
 interface HomeOverviewSectionProps {
-  onNavigate: (tabId: string) => void;
-  onOpenPractice: () => void;
+  onNavigateTab: (tabId: string) => void;
+  onOpenJournalModal: () => void;
+  onOpenVisitModal: () => void;
+  recentLogs: GroundingLog[];
 }
 
-const THREE_BELIEFS = [
-  { title: '존재는 성과보다 먼저입니다.', body: '우리는 더 잘해야만 가치 있는 존재가 되는 것이 아닙니다.' },
-  { title: '세계는 서로의 응답으로 이루어집니다.', body: '삶의 의미는 완벽한 결과뿐 아니라 우리가 서로에게 남긴 관계에서도 발견됩니다.' },
-  { title: '구원은 지금의 삶에서 시작됩니다.', body: '혼자 감당해야 한다는 마음을 내려놓고 다시 세계와 관계 맺는 것, 그것이 곁의 구원입니다.' },
-];
-
-const EVALUATION_QUESTIONS = [
-  'AI 시대에 이 종교가 왜 존재하는지 이해되었는가?',
-  '세계관·인간관·구원관이 서로 일관되게 연결되는가?',
-  '창교자의 서사가 기억에 남고 공감되는가?',
-  '공동체와 수행을 실제로 경험해보고 싶은가?',
-  '축제, 상징, 음악이 이 종교만의 매력을 형성하는가?',
-];
-
-export const HomeOverviewSection: React.FC<HomeOverviewSectionProps> = ({ onNavigate, onOpenPractice }) => (
-  <>
-    {/* SECTION 02 — 우리가 믿는 세 가지 */}
-    <section className="bg-paper py-24 sm:py-32">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12">
-        <Reveal className="lg:col-span-4">
-          <h2 className="text-3xl sm:text-4xl font-serif font-semibold text-ink leading-tight">우리가 믿는 세 가지</h2>
-          <div className="mt-6">
-            <TextLink onClick={() => onNavigate('beliefs')}>교리 자세히 보기</TextLink>
-          </div>
-        </Reveal>
-        <ul className="lg:col-span-8 space-y-12">
-          {THREE_BELIEFS.map((b) => (
-            <Reveal as="li" key={b.title}>
-              <p className="text-2xl sm:text-[2rem] font-serif font-semibold text-ink leading-snug">{b.title}</p>
-              <p className="mt-3 text-lg text-ink leading-relaxed max-w-2xl">{b.body}</p>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    {/* SECTION 03 — 한 사람의 식탁에서 시작된 이야기 */}
-    <section className="bg-forest text-ivory py-24 sm:py-32">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        <Reveal>
-          <h2 className="text-lg font-medium text-ivory/80">한 사람의 식탁에서 시작된 이야기</h2>
-          <blockquote className="mt-6 text-3xl sm:text-4xl font-serif leading-snug">
-            “그가 되찾고 싶었던 것은 식탁이 아니라, 식탁을 사이에 두고 함께했던 시간이었습니다.”
-          </blockquote>
-          <p className="mt-8 text-lg leading-relaxed max-w-2xl">
-            2031년 가을, 오래된 식탁 앞에서 시작된 첫곁 윤서온의 이야기를 만나보세요.
-          </p>
-          <div className="mt-8">
-            <TextLink light onClick={() => onNavigate('origin')}>첫 번째 식탁 이야기 읽기</TextLink>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-
-    {/* SECTION 04 — 오늘 당신에게 닿은 것은 무엇인가요? */}
-    <section className="bg-ivory py-24 sm:py-32">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 gap-14 items-center">
-        <Reveal className="order-2 md:order-1 flex justify-center">
-          <div className="relative w-64 h-64 sm:w-80 sm:h-80" aria-hidden="true">
-            <div className="absolute inset-0 rounded-full bg-clay/15 animate-breathe" />
-            <div className="absolute inset-10 rounded-full bg-clay/25 animate-breathe [animation-delay:-2s]" />
-            <div className="absolute inset-20 rounded-full bg-clay" />
-          </div>
-        </Reveal>
-        <Reveal className="order-1 md:order-2">
-          <h2 className="text-3xl sm:text-5xl font-serif font-semibold text-ink leading-tight">
-            오늘 당신에게 닿은 것은 무엇인가요?
-          </h2>
-          <p className="mt-6 text-lg text-ink leading-relaxed max-w-xl">
-            오늘 받은 온기를 기억하고, 내일 건넬 온기를 생각하는 3분. 무엇도 기록하지 않아도, 매일 실천하지 않아도 괜찮습니다.
-          </p>
-          <div className="mt-10">
-            <PrimaryButton onClick={onOpenPractice}>오늘의 닿음 시작하기</PrimaryButton>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-
-    {/* SECTION 05 — 곁집, 당신을 위한 자리 */}
-    <section className="bg-paper py-24 sm:py-32">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 items-end">
-        <Reveal className="lg:col-span-7">
-          <h2 className="text-3xl sm:text-5xl font-serif font-semibold text-ink leading-tight">곁집, 당신을 위한 자리</h2>
-          <p className="mt-6 text-lg text-ink leading-relaxed max-w-2xl">
-            함께 밥을 먹고, 고장 난 물건을 고치고, 이야기를 듣거나 조용히 쉬어가는 공간.
-            곁집에서는 누구도 자신의 가치를 증명할 필요가 없습니다.
-          </p>
-          <div className="mt-8">
-            <TextLink onClick={() => onNavigate('house')}>곁집 둘러보기</TextLink>
-          </div>
-        </Reveal>
-        <Reveal className="lg:col-span-5">
-          <ul className="text-2xl sm:text-3xl font-serif text-ink leading-[1.7]">
-            <li>열린 식탁</li>
-            <li>온기 공방</li>
-            <li>기억방</li>
-            <li>조용한 방</li>
-            <li className="text-clay">열린 입구</li>
-          </ul>
-        </Reveal>
-      </div>
-    </section>
-
-    {/* SECTION 06 — 우리가 함께 기억하는 밤 */}
-    <section className="bg-[#24312A] text-ivory">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-24 sm:py-32 grid lg:grid-cols-2 gap-12 items-center">
-        <Reveal>
-          <h2 className="text-3xl sm:text-5xl font-serif font-semibold leading-tight">우리가 함께 기억하는 밤</h2>
-          <p className="mt-4 text-xl font-serif text-[#E3A56B]">곁의 밤 · 매년 10월 둘째 토요일 저녁</p>
-          <p className="mt-6 text-lg leading-relaxed max-w-xl">
-            일 년에 하루, 누군가를 위해 불을 켜고 식탁에 빈 의자 하나를 남깁니다.
-          </p>
-          <div className="mt-8">
-            <TextLink light onClick={() => onNavigate('night')}>곁의 밤 만나보기</TextLink>
-          </div>
-        </Reveal>
-        <Reveal>
-          <TableScene night className="w-full h-auto" label="밤, 창가에 등불이 켜져 있고 식탁 곁에 빈 의자 하나가 놓여 있다." />
-        </Reveal>
-      </div>
-    </section>
-
-    {/* SECTION 07 — 우리의 노래 */}
-    <section className="bg-ivory py-24 sm:py-32">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        <Reveal>
-          <h2 className="text-3xl sm:text-4xl font-serif font-semibold text-ink">우리의 노래, 「오늘도 곁에」</h2>
-          <p className="mt-4 text-lg text-ink">함께 살아가는 모든 사람을 위한 노래.</p>
-          <p className="mt-10 text-2xl sm:text-3xl font-serif text-ink leading-[1.7]">
-            오늘도 곁에, 내일도 곁에
-            <br />
-            길을 잃은 날에는 함께 쉬어가
-            <br />
-            모든 것을 다 해내지 않아도
-            <br />
-            우린 서로에게 온기가 되어
-          </p>
-          <div className="mt-10">
-            <TextLink onClick={() => onNavigate('art')}>가사 전체 읽기</TextLink>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-
-    {/* SECTION 08 — 마무리 */}
-    <section className="bg-clay text-white py-24 sm:py-32">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        <Reveal>
-          <p className="text-3xl sm:text-4xl font-serif leading-snug max-w-3xl">
-            믿음을 결정하기 전에, 먼저 함께하는 시간을 만나보세요. 곁은 당신의 선택과 걸음을 존중합니다.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-            <PrimaryButton light onClick={() => onNavigate('beliefs')}>곁의 가치 알아보기</PrimaryButton>
-          </div>
-          <details className="mt-12 max-w-3xl group">
-            <summary className="cursor-pointer text-lg font-medium underline underline-offset-4">
-              프로젝트 피드백 남기기
-            </summary>
-            <div className="mt-6 space-y-4">
-              <p className="text-base leading-relaxed">
-                투표 전에 아래 다섯 가지를 떠올려 주세요. 동료 평가는 종교적 신념의 우열이나 개종 여부가 아니라,
-                디자인된 종교의 설명력과 경험적 매력을 묻습니다.
-              </p>
-              <ol className="list-decimal pl-6 space-y-2 text-base leading-relaxed">
-                {EVALUATION_QUESTIONS.map((q) => (
-                  <li key={q}>{q}</li>
-                ))}
-              </ol>
-              <FictionNote light>데모 안내: 이 사이트는 응답을 수집하지 않습니다. 공식 투표는 수업 안내 양식을 따릅니다.</FictionNote>
+export const HomeOverviewSection: React.FC<HomeOverviewSectionProps> = ({
+  onNavigateTab,
+  onOpenJournalModal,
+  onOpenVisitModal,
+  recentLogs,
+}) => {
+  return (
+    <div className="space-y-20 py-16">
+      
+      {/* 4 Core Pillars Overview Grid */}
+      <section className="max-w-6xl mx-auto px-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 border-b border-[#2C2925] pb-4">
+          <div>
+            <div className="text-xs font-mono text-[#D95328] uppercase tracking-widest">
+              FOUR PILLARS OF GROUNDING
             </div>
-          </details>
-        </Reveal>
-      </div>
-    </section>
-  </>
-);
+            <h2 className="text-2xl sm:text-3xl font-serif text-[#F4F0E8] mt-1">
+              접지회 핵심 안내
+            </h2>
+          </div>
+          <p className="text-xs text-[#8C8479] max-w-sm">
+            각 항목을 누르면 해당 교의와 실천 지침의 상세 페이지로 이동합니다.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          {/* Card 1: Origin & First Grounding */}
+          <div 
+            onClick={() => onNavigateTab('origin')}
+            className="p-8 bg-[#1A1816] border border-[#2D2A26] hover:border-[#D95328] transition-all cursor-pointer group flex flex-col justify-between space-y-6"
+          >
+            <div className="space-y-3">
+              <div className="flex items-center justify-between text-xs font-mono text-[#8C8479]">
+                <span>PART 1 · 創敎</span>
+                <span className="text-[#D95328] group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                  자세히 보기 <ArrowRight size={14} />
+                </span>
+              </div>
+              <h3 className="text-xl font-serif text-[#F4F0E8] group-hover:text-[#E06D44] transition-colors">
+                창교 신화 — 어머니의 낡은 식탁과 피
+              </h3>
+              <p className="text-sm text-[#9E968A] leading-relaxed line-clamp-3">
+                AI는 완벽하게 식탁을 재현했으나, 어머니가 닦고 남긴 시간은 존재하지 않았습니다.
+                직접 식탁을 고치다 손을 베었을 때 깨달은 실재와의 마찰: "세계는 나에게 저항했고, 나는 그 저항에 응답했다."
+              </p>
+            </div>
+            <div className="text-xs text-[#736C63] font-mono border-t border-[#262421] pt-3">
+              2025 Project Panama · 2031 첫 번째 접지 · 2035 접지회 설립
+            </div>
+          </div>
+
+          {/* Card 2: Doctrine & Friction */}
+          <div 
+            onClick={() => onNavigateTab('doctrine')}
+            className="p-8 bg-[#1A1816] border border-[#2D2A26] hover:border-[#D95328] transition-all cursor-pointer group flex flex-col justify-between space-y-6"
+          >
+            <div className="space-y-3">
+              <div className="flex items-center justify-between text-xs font-mono text-[#8C8479]">
+                <span>PART 2 · 敎理</span>
+                <span className="text-[#D95328] group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                  자세히 보기 <ArrowRight size={14} />
+                </span>
+              </div>
+              <h3 className="text-xl font-serif text-[#F4F0E8] group-hover:text-[#E06D44] transition-colors">
+                마찰(摩擦) 신관과 대리죄 판별
+              </h3>
+              <p className="text-sm text-[#9E968A] leading-relaxed line-clamp-3">
+                인격신은 없습니다. 신적인 것은 세계가 나에게 되돌려주는 저항(Resistance) 그 자체입니다.
+                기술을 부정하지 않되, 마땅히 자신이 감당해야 할 윤리와 책임을 넘기는 대리죄를 경계합니다.
+              </p>
+            </div>
+            <div className="text-xs text-[#736C63] font-mono border-t border-[#262421] pt-3">
+              인간관 · 저항이 곧 응답이다 · 대리죄 판별기 · 임재와 대행의 성사
+            </div>
+          </div>
+
+          {/* Card 3: Five Rites */}
+          <div 
+            onClick={() => onNavigateTab('rites')}
+            className="p-8 bg-[#1A1816] border border-[#2D2A26] hover:border-[#D95328] transition-all cursor-pointer group flex flex-col justify-between space-y-6"
+          >
+            <div className="space-y-3">
+              <div className="flex items-center justify-between text-xs font-mono text-[#8C8479]">
+                <span>PART 3 · 儀禮</span>
+                <span className="text-[#D95328] group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                  자세히 보기 <ArrowRight size={14} />
+                </span>
+              </div>
+              <h3 className="text-xl font-serif text-[#F4F0E8] group-hover:text-[#E06D44] transition-colors">
+                다섯 개의 의례 — 모두 '직접 하기'다
+              </h3>
+              <p className="text-sm text-[#9E968A] leading-relaxed line-clamp-3">
+                매일 손수 한 일을 적는 '접지(接地)', 사과와 고백을 대필하지 않는 '직언례(直言禮)', 
+                주 1회 24시간 스크린 없이 불을 피우는 '정전일(停電日)', 실패를 고백하는 '감당례', 흉터에 이름 붙이는 '상흔례'.
+              </p>
+            </div>
+            <div className="text-xs text-[#736C63] font-mono border-t border-[#262421] pt-3">
+              5대 의례 규범 · 장문(掌紋) 인장 캔버스 날인 체험
+            </div>
+          </div>
+
+          {/* Card 4: Sanctuary & Community */}
+          <div 
+            onClick={() => onNavigateTab('sanctuary')}
+            className="p-8 bg-[#1A1816] border border-[#2D2A26] hover:border-[#D95328] transition-all cursor-pointer group flex flex-col justify-between space-y-6"
+          >
+            <div className="space-y-3">
+              <div className="flex items-center justify-between text-xs font-mono text-[#8C8479]">
+                <span>PART 3 · 聖所</span>
+                <span className="text-[#D95328] group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                  자세히 보기 <ArrowRight size={14} />
+                </span>
+              </div>
+              <h3 className="text-xl font-serif text-[#F4F0E8] group-hover:text-[#E06D44] transition-colors">
+                성소 「접지소(接地所)」와 공동체
+              </h3>
+              <p className="text-sm text-[#9E968A] leading-relaxed line-clamp-3">
+                등급과 위계가 없는 평등한 터전. 맨발로 흙을 디디는 토방(土房), 손수 불을 피우는 화덕(火), 
+                고장 난 것을 고치는 공방(工房), 그리고 "당신은 아무것도 잘못하지 않았습니다" 기기 반납함.
+              </p>
+            </div>
+            <div className="text-xs text-[#736C63] font-mono border-t border-[#262421] pt-3">
+              성소 평면 조감도 · 접지자/동행자/친방 · 두 번째 죽음관 · 방문 신청
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Recent Grounding Logs Preview (Compact 2 items) */}
+      <section className="max-w-6xl mx-auto px-6">
+        <div className="p-8 md:p-10 bg-[#1A1816] border border-[#2D2A26] space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#2C2925] pb-4">
+            <div>
+              <div className="text-xs font-mono text-[#D95328] uppercase tracking-wider">
+                DAILY GROUNDING REGISTER
+              </div>
+              <h3 className="text-xl font-serif text-[#F4F0E8] mt-1">
+                신도들의 최근 일상 접지록
+              </h3>
+            </div>
+            
+            <div className="flex items-center gap-3">
+              <button
+                onClick={onOpenJournalModal}
+                className="px-4 py-2 bg-[#D95328] hover:bg-[#C2451C] text-white text-xs font-medium cursor-pointer flex items-center gap-1.5"
+              >
+                <Feather size={14} />
+                <span>나의 접지록 쓰기</span>
+              </button>
+              <button
+                onClick={() => onNavigateTab('community')}
+                className="px-4 py-2 border border-[#3E3A34] hover:border-[#8C8479] text-[#C7C0B5] hover:text-white text-xs cursor-pointer"
+              >
+                전체 피드 보기 ➔
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {recentLogs.slice(0, 2).map((log) => (
+              <div key={log.id} className="p-5 bg-[#141312] border border-[#282622] space-y-3">
+                <div className="flex items-center gap-2 text-xs font-mono text-[#8C8479]">
+                  <span className="text-[#D95328]">{log.category}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{log.date}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{log.name}</span>
+                </div>
+                <h4 className="text-base font-serif text-[#F4F0E8]">
+                  {log.title}
+                </h4>
+                <p className="text-xs text-[#A8A29A] leading-relaxed line-clamp-2">
+                  {log.content}
+                </p>
+                <div className="pt-2 border-t border-[#22201D] text-[11px] text-[#787168] italic">
+                  "{log.resistanceFelt}"
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Sanctuary Invitation Callout */}
+      <section className="max-w-6xl mx-auto px-6">
+        <div className="p-8 md:p-12 bg-gradient-to-r from-[#1F1C19] to-[#171615] border border-[#332F2A] flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="space-y-3 max-w-xl">
+            <span className="text-xs font-mono text-[#D95328] uppercase tracking-wider">
+              성소 참배 및 방문 초청
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-serif text-[#F4F0E8] leading-snug">
+              "여기서는 아무도 당신을 대신해주지 않습니다."
+            </h3>
+            <p className="text-sm text-[#A8A29A] leading-relaxed font-light">
+              양말을 벗고 흙바닥에 서서, 직접 불을 지피고 밥을 짓는 정전일(停電日)에 참여해 보세요.
+              당신의 지친 신경계를 대지에 온전히 방전할 수 있습니다.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <button
+              onClick={onOpenVisitModal}
+              className="px-6 py-3.5 bg-[#D95328] hover:bg-[#C2451C] text-white text-xs font-medium tracking-wide transition-colors cursor-pointer shadow-sm text-center"
+            >
+              성소 방문 신청하기
+            </button>
+            <button
+              onClick={() => onNavigateTab('sanctuary')}
+              className="px-6 py-3.5 border border-[#3E3A34] hover:border-[#8C8479] text-[#E0DDD5] hover:text-white text-xs tracking-wide transition-colors cursor-pointer text-center"
+            >
+              공간 조감도 살펴보기
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  );
+};

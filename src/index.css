@@ -1,50 +1,46 @@
 @import "tailwindcss";
 
-/* 기획서 8.2 색채 및 시각 언어 */
-@theme {
-  --color-ivory: #F7F2E9;
-  --color-paper: #EEE5D6;
-  --color-ink: #3B3029;
-  --color-muted: #6B5E54;
-  --color-clay: #A94E35;
-  --color-clay-dark: #8C3F2A;
-  --color-sage: #7A8A70;
-  --color-forest: #344538;
-  --font-serif: 'Noto Serif KR', Georgia, serif;
-  --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: var(--font-sans);
-    word-break: keep-all;
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
-  :focus-visible {
-    outline: 2px solid var(--color-clay);
-    outline-offset: 3px;
-  }
+}
+
+.font-serif {
+  font-family: 'Noto Serif KR', Georgia, serif;
+}
+
+.font-display {
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.4s ease-out forwards;
+  animation: fadeIn 0.25s ease-out forwards;
 }
 
-@keyframes breathe {
-  0%, 100% { transform: scale(0.82); }
-  50% { transform: scale(1); }
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
-
-.animate-breathe {
-  animation: breathe 8s ease-in-out infinite;
+::-webkit-scrollbar-track {
+  background: #161514;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .animate-fadeIn, .animate-breathe { animation: none; }
+::-webkit-scrollbar-thumb {
+  background: #2D2A26;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D95328;
 }
