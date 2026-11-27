@@ -1,25 +1,27 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { GyeotMark } from './Illustrations';
 
 interface NavbarProps {
   activeTab: string;
-  onOpenVisitModal: () => void;
+  onOpenPractice: () => void;
   onNavigate: (tabId: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeTab, onOpenVisitModal, onNavigate }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+// 기획서 9.1 사이트 전체 구조
+export const NAV_LINKS = [
+  { label: '홈', id: 'home' },
+  { label: '우리가 믿는 것', id: 'beliefs' },
+  { label: '첫 번째 식탁', id: 'origin' },
+  { label: '오늘의 수행', id: 'practice' },
+  { label: '곁집', id: 'house' },
+  { label: '곁의 밤', id: 'night' },
+  { label: '예술과 음악', id: 'art' },
+  { label: '자주 묻는 질문', id: 'faq' },
+];
 
-  const navLinks = [
-    { label: '홈', id: 'home' },
-    { label: '세계관', id: 'worldview' },
-    { label: '창교 연원', id: 'origin' },
-    { label: '중심 교리', id: 'doctrine' },
-    { label: 'AI의 자리', id: 'ai' },
-    { label: '5대 의례', id: 'rites' },
-    { label: '성소 접지소', id: 'sanctuary' },
-    { label: '신도 접지록', id: 'community' },
-  ];
+export const Navbar: React.FC<NavbarProps> = ({ activeTab, onOpenPractice, onNavigate }) => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLinkClick = (id: string) => {
     onNavigate(id);
@@ -27,74 +29,67 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onOpenVisitModal, onN
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#161514]/90 backdrop-blur-md border-b border-[#2C2925]">
-      {/* Top Bar Contract: 3 zones */}
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        
-        {/* Zone 1: Single text element wordmark */}
-        <button 
+    <header className="sticky top-0 z-40 bg-ivory">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
+        <button
           onClick={() => onNavigate('home')}
-          className="text-lg md:text-xl font-serif text-[#EBE6DF] hover:text-[#E06D44] transition-colors tracking-widest whitespace-nowrap cursor-pointer text-left"
+          className="flex items-center gap-2 text-ink hover:text-clay transition-colors cursor-pointer"
         >
-          접지회 接地會
+          <GyeotMark size={26} />
+          <span className="text-xl font-serif font-semibold">곁</span>
+          <span className="text-sm font-medium text-muted">GYEOT</span>
         </button>
 
-        {/* Zone 2: 4–6 nav links, single-line typography with hover underlines */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm text-[#A8A29A]">
-          {navLinks.map((link) => {
+        <nav className="hidden xl:flex items-center gap-6 text-[15px] text-muted">
+          {NAV_LINKS.map((link) => {
             const isActive = activeTab === link.id;
             return (
               <button
                 key={link.id}
                 onClick={() => handleLinkClick(link.id)}
-                className={`transition-colors py-1 cursor-pointer whitespace-nowrap relative group ${
-                  isActive ? 'text-[#F3EFE8] font-medium' : 'hover:text-[#F3EFE8]'
+                aria-current={isActive ? 'page' : undefined}
+                className={`py-1 cursor-pointer whitespace-nowrap transition-colors ${
+                  isActive ? 'text-ink font-semibold' : 'hover:text-ink'
                 }`}
               >
                 {link.label}
-                <span
-                  className={`absolute bottom-0 left-0 h-0.5 bg-[#E06D44] transition-all duration-200 ${
-                    isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                  }`}
-                />
               </button>
             );
           })}
         </nav>
 
-        {/* Zone 3: 1 primary action */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <button
-            onClick={onOpenVisitModal}
-            className="px-4 py-2 text-xs font-medium text-white bg-[#D95328] hover:bg-[#C2451C] transition-colors rounded-none tracking-wider whitespace-nowrap cursor-pointer shadow-sm"
+            onClick={onOpenPractice}
+            className="px-5 py-2.5 text-sm font-medium text-white bg-clay hover:bg-clay-dark active:scale-[0.97] transition rounded-full whitespace-nowrap cursor-pointer"
           >
-            성소 방문 안내
+            오늘의 3분
           </button>
-
-          {/* Mobile hamburger toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-[#A8A29A] hover:text-white cursor-pointer"
-            aria-label="메뉴 열기"
+            className="xl:hidden p-2 text-ink cursor-pointer"
+            aria-label={mobileMenuOpen ? '메뉴 닫기' : '메뉴 열기'}
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-[#2C2925] bg-[#161514] px-6 py-4 space-y-3">
-          {navLinks.map((link) => (
+        <nav className="xl:hidden bg-paper px-5 sm:px-8 py-4 grid grid-cols-2 gap-x-6">
+          {NAV_LINKS.map((link) => (
             <button
               key={link.id}
               onClick={() => handleLinkClick(link.id)}
-              className="block w-full text-left py-2 text-sm text-[#D1CBC2] hover:text-[#E06D44] transition-colors"
+              className={`text-left py-2.5 text-base cursor-pointer ${
+                activeTab === link.id ? 'text-clay font-semibold' : 'text-ink'
+              }`}
             >
               {link.label}
             </button>
           ))}
-        </div>
+        </nav>
       )}
     </header>
   );
