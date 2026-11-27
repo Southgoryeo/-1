@@ -8,9 +8,8 @@ interface VisitModalProps {
 
 export const VisitModal: React.FC<VisitModalProps> = ({ isOpen, onClose }) => {
   const [visitorName, setVisitorName] = useState('');
-  const [contact, setContact] = useState('');
-  const [sanctuaryLocation, setSanctuaryLocation] = useState('서울 북촌 본부 접지소');
-  const [program, setProgram] = useState('정전일 공동 화덕 및 토방 참관');
+  const [sanctuaryLocation, setSanctuaryLocation] = useState('첫 번째 곁집');
+  const [program, setProgram] = useState('한 끼의 곁 (열린 식탁)');
   const [visitDate, setVisitDate] = useState('2035-10-20');
   const [agreeDeviceReturn, setAgreeDeviceReturn] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -39,13 +38,13 @@ export const VisitModal: React.FC<VisitModalProps> = ({ isOpen, onClose }) => {
         {/* Modal Header */}
         <div className="space-y-1">
           <div className="text-xs font-mono text-[#D95328] uppercase">
-            성소 참배 및 방문 안내
+            곁집 방문 안내 · 데모
           </div>
           <h3 className="text-2xl font-serif text-[#F4F0E8]">
-            접지소 (接地所) 참관 신청
+            곁집에 들러 보기
           </h3>
           <p className="text-xs text-[#8C8479] leading-relaxed">
-            신발을 벗고 차가운 황토를 디디며, 직접 불을 피우고 음식을 나누는 마찰의 성소로 당신을 초대합니다.
+            예약이나 신앙 확인 없이 누구나 앉을 수 있는 열린 식탁으로 초대합니다. 이 화면은 가상 종교 프로젝트의 데모이며, 실제로 접수되거나 저장되지 않습니다.
           </p>
         </div>
 
@@ -61,7 +60,7 @@ export const VisitModal: React.FC<VisitModalProps> = ({ isOpen, onClose }) => {
               </h4>
               <p className="text-xs text-[#C7C0B5] max-w-md mx-auto leading-relaxed">
                 [{sanctuaryLocation}] 에서 <br />
-                {visitorName} 님을 맨발로 맞이하겠습니다.
+                {visitorName.trim() || '당신'}의 자리를 마련해 두겠습니다.
               </p>
             </div>
 
@@ -75,7 +74,7 @@ export const VisitModal: React.FC<VisitModalProps> = ({ isOpen, onClose }) => {
                 <span className="text-[#E0DDD5]">{program}</span>
               </div>
               <div className="pt-2 border-t border-[#262421] text-[#D95328] font-serif">
-                "여기서는 아무도 당신을 대신해주지 않습니다."
+                "오늘은 아무것도 해내지 않아도 괜찮습니다. 당신의 자리가 있습니다."
               </div>
             </div>
 
@@ -92,63 +91,49 @@ export const VisitModal: React.FC<VisitModalProps> = ({ isOpen, onClose }) => {
             <div className="p-4 bg-[#151413] border border-[#2D2A26] space-y-2">
               <div className="flex items-center gap-2 text-xs font-mono text-[#D95328]">
                 <ShieldCheck size={14} />
-                <span>입소자 서약 규율</span>
+                <span>열린 입구 안내</span>
               </div>
               <p className="text-xs text-[#A8A29A] leading-relaxed">
-                성소 문턱에 들어서면 모든 휴대기기와 스마트 글래스를 반납함(歸去函)에 보관하셔야 합니다. 
-                토방에서는 맨발로 이동하며 일체의 디지털 대필 및 인공지능 보조 도구를 사용할 수 없습니다.
+                입구의 휴대전화 보관함은 자발적입니다. 맡기지 않아도 들어올 수 있고, 휠체어 접근 동선을 갖추었습니다. 
+                보조기기와 디지털 도구도 자유롭게 쓸 수 있으며, 말없이 밥만 먹고 가도 괜찮습니다.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-mono text-[#8C8479] block mb-1">
-                  신청인 성함
+                  이름 또는 별칭 (선택)
                 </label>
                 <input
                   type="text"
-                  required
                   value={visitorName}
                   onChange={(e) => setVisitorName(e.target.value)}
-                  placeholder="홍길동"
+                  placeholder="비워 두어도 됩니다"
                   className="w-full px-3 py-2 bg-[#141312] border border-[#2D2A26] text-sm text-[#F4F0E8] focus:border-[#D95328] focus:outline-none"
                 />
               </div>
 
-              <div>
-                <label className="text-xs font-mono text-[#8C8479] block mb-1">
-                  연락처 (문자 발송용)
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={contact}
-                  onChange={(e) => setContact(e.target.value)}
-                  placeholder="010-0000-0000"
-                  className="w-full px-3 py-2 bg-[#141312] border border-[#2D2A26] text-sm text-[#F4F0E8] focus:border-[#D95328] focus:outline-none"
-                />
-              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-mono text-[#8C8479] block mb-1">
-                  방문 성소 위치
+                  방문할 곁집 (가상)
                 </label>
                 <select
                   value={sanctuaryLocation}
                   onChange={(e) => setSanctuaryLocation(e.target.value)}
                   className="w-full px-3 py-2 bg-[#141312] border border-[#2D2A26] text-sm text-[#F4F0E8] focus:border-[#D95328] focus:outline-none"
                 >
-                  <option value="서울 북촌 본부 접지소">서울 북촌 본부 접지소 (흙길 성소)</option>
-                  <option value="경기 양평 화덕 터전">경기 양평 화덕 터전 (노작 성소)</option>
-                  <option value="부산 금정 산성 접지소">부산 금정 산성 접지소 (해안 마찰소)</option>
+                  <option value="첫 번째 곁집">첫 번째 곁집 (첫곁이 문을 연 식탁)</option>
+                  <option value="골목 곁집">골목 곁집 (온기 공방이 있는 곳)</option>
+                  <option value="멀리서도 곁">멀리서도 곁 (원격 모임)</option>
                 </select>
               </div>
 
               <div>
                 <label className="text-xs font-mono text-[#8C8479] block mb-1">
-                  희망 참배 일자
+                  들르고 싶은 날
                 </label>
                 <input
                   type="date"
@@ -169,10 +154,10 @@ export const VisitModal: React.FC<VisitModalProps> = ({ isOpen, onClose }) => {
                 onChange={(e) => setProgram(e.target.value)}
                 className="w-full px-3 py-2 bg-[#141312] border border-[#2D2A26] text-sm text-[#F4F0E8] focus:border-[#D95328] focus:outline-none"
               >
-                <option value="정전일 공동 화덕 및 토방 참관">정전일 공동 화덕 및 토방 참관 (주말 성일)</option>
-                <option value="토방 맨발 접지 좌선">토방 맨발 접지 좌선 (평일 상시)</option>
-                <option value="공방 목공 및 가전 수리 노작">공방 목공 및 가전 수리 노작 (직접 고치기)</option>
-                <option value="동행자와의 직언례 및 면담">동행자와의 직언례 및 면담 (심적 마찰 나눔)</option>
+                <option value="한 끼의 곁 (열린 식탁)">한 끼의 곁 (주 1회 열린 식탁)</option>
+                <option value="고쳐 쓰는 토요일">고쳐 쓰는 토요일 (함께 수선하기)</option>
+                <option value="마음을 듣는 저녁">마음을 듣는 저녁 (이야기하거나 조용히 머물기)</option>
+                <option value="곁의 밤">곁의 밤 (10월 둘째 토요일)</option>
               </select>
             </div>
 
@@ -187,8 +172,8 @@ export const VisitModal: React.FC<VisitModalProps> = ({ isOpen, onClose }) => {
                   className="mt-1 accent-[#D95328]"
                 />
                 <span className="text-xs text-[#C7C0B5] leading-relaxed">
-                  [필수] "여기서는 아무도 당신을 대신해주지 않습니다"라는 원칙을 숙지하였으며, 
-                  성소 입장 시 기기를 자발적으로 반납하고 물리적 마찰과 노동에 직접 참여할 것을 서약합니다.
+                  [필수] 이 화면이 가상 종교 프로젝트의 데모이며, 실제로 접수되거나 저장되지 않는다는 것을 확인했습니다. 
+                  
                 </span>
               </label>
             </div>
@@ -206,7 +191,7 @@ export const VisitModal: React.FC<VisitModalProps> = ({ isOpen, onClose }) => {
                 disabled={!agreeDeviceReturn}
                 className="px-6 py-2.5 bg-[#D95328] hover:bg-[#C2451C] disabled:bg-[#473027] disabled:text-[#887870] text-white text-xs font-medium tracking-wide transition-colors cursor-pointer"
               >
-                방문 신청서 제출
+                방문 안내 받기 (데모)
               </button>
             </div>
 

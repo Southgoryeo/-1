@@ -21,7 +21,7 @@ export const FoundersSection: React.FC = () => {
             창시자
           </h2>
           <p className="text-sm sm:text-base text-[#C7C0B5] leading-relaxed">
-            접지회와 이 안내소를 함께 지은 사람들입니다.
+            접지회에서 곁까지, 이 종교와 안내소를 함께 지은 사람들입니다.
           </p>
         </div>
 

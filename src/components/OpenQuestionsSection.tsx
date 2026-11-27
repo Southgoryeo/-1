@@ -23,8 +23,8 @@ export const OpenQuestionsSection: React.FC = () => {
             종교가 답을 독점하지 않는 자리
           </h2>
           <p className="text-sm sm:text-base text-[#9E968A] leading-relaxed">
-            접지회는 모든 질문에 독단적 정답을 내리지 않습니다. 
-            진정한 성찰은 교리의 도그마 뒤로 숨지 않고, 여전히 떨리는 신도들의 치열한 양심의 마찰에서 자라납니다.
+            곁은 모든 질문에 정답을 독점하지 않습니다. 
+            창교자의 말도 비판하고 고칠 수 있듯, 교리도 곁사람들이 함께 묻고 다듬어 갑니다.
           </p>
         </div>
 
@@ -107,7 +107,7 @@ export const OpenQuestionsSection: React.FC = () => {
                     </div>
 
                     <div className="text-[11px] font-mono text-[#787168] text-right">
-                      이 질문은 매월 정전일 집회 후 토방에서 신도들이 둘러앉아 토론합니다.
+                      이 질문은 곁집 열린 식탁에서 곁사람들이 둘러앉아 함께 이야기합니다.
                     </div>
 
                   </div>
@@ -120,10 +120,10 @@ export const OpenQuestionsSection: React.FC = () => {
         {/* Slide 17 Grand Finale Epigraph */}
         <div className="mt-20 pt-16 border-t border-[#2C2925] text-center space-y-4">
           <p className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#E06D44] font-medium leading-relaxed">
-            "기계는 대신할 수 있다. 그러나 책임질 수는 없다."
+            "서로의 곁에서 살아갈 수 있는 인간이 되는 것."
           </p>
           <p className="text-sm font-mono tracking-widest text-[#8C8479]">
-            接地會 / THE GROUNDED
+            곁 / GYEOT · A PLACE BESIDE YOU
           </p>
         </div>
 

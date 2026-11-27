@@ -1,12 +1,12 @@
 export interface GroundingLog {
   id: string;
   name: string;
-  role: '접지자' | '동행자' | '방문인';
+  role: '곁사람' | '동행자' | '방문인';
   date: string;
-  category: '수선과 노동' | '직접 쓴 말' | '돌봄과 접촉' | '정전의 시간' | '감당의 참회';
+  category: '받은 온기' | '건넨 온기' | '마음의 말' | '온전한 저녁' | '다시 말하기';
   title: string;
   content: string;
-  resistanceFelt: string; // 마찰과 저항의 감각
+  nextWarmth: string; // 내일 건넬 작은 온기
   verified: boolean;
   sealColor?: string;
 }
@@ -15,15 +15,15 @@ export interface DiscerningScenario {
   id: string;
   title: string;
   description?: string;
-  actionType: '죄 아님 (도구적 편의)' | '대리죄 (책임의 위임)';
-  isDelegationSin: boolean;
+  actionType: '책임 회피 아님' | '책임 회피';
+  isAvoidance: boolean;
   theologyExplanation: string;
   canonicalQuote: string;
 }
 
 export interface RiteItem {
   id: string;
-  chinese: string;
+  formerName: string; // 접지회 시절의 의례 이름
   korean: string;
   frequency: string;
   type: string;
@@ -36,7 +36,6 @@ export interface RiteItem {
 export interface SanctuarySpace {
   id: string;
   name: string;
-  chinese: string;
   purpose: string;
   rules: string;
   description: string;

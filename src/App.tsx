@@ -16,6 +16,9 @@ import { AiTheologySection } from './components/AiTheologySection';
 import { SanctuarySection } from './components/SanctuarySection';
 import { GroundingLogSection } from './components/GroundingLogSection';
 import { OpenQuestionsSection } from './components/OpenQuestionsSection';
+import { FestivalSection } from './components/FestivalSection';
+import { ArtMusicSection } from './components/ArtMusicSection';
+import { FaqSection } from './components/FaqSection';
 import { FoundersSection } from './components/FoundersSection';
 import { Footer } from './components/Footer';
 import { JournalModal } from './components/JournalModal';
@@ -28,11 +31,13 @@ const SECTION_TO_TAB: Record<string, string> = {
   ai: 'doctrine',
   journal: 'community',
   dialogue: 'community',
+  faq: 'community',
 };
 
 const TAB_TO_ANCHOR: Record<string, string> = {
   home: 'hero',
   community: 'journal',
+  art: 'symbol',
 };
 
 export default function App() {
@@ -113,9 +118,9 @@ export default function App() {
       {/* Top Banner Warning & Sanctuary Axiom */}
       <div className="bg-[#1C1A18] border-b border-[#2C2925] py-2 px-6 flex items-center justify-between text-[11px] font-mono tracking-wider text-[#A89E92]">
         <div className="flex items-center gap-2 truncate">
-          <span className="text-[#D95328] font-medium">기계는 대신할 수 있다. 그러나 책임질 수는 없다.</span>
+          <span className="text-[#D95328] font-medium">무엇도 증명하지 않아도, 당신은 소중합니다.</span>
           <span className="hidden sm:inline text-[#4A443C]">|</span>
-          <span className="hidden md:inline">2035년 접촉과 책임의 종교 접지회 (接地會)</span>
+          <span className="hidden md:inline">인간과 종교 수업의 2035년 가상 종교 프로젝트 · 곁 (전신 접지회)</span>
         </div>
 
         {/* View mode toggle */}
@@ -157,17 +162,20 @@ export default function App() {
             <WorldviewSection />
             <OriginSection />
             <DoctrineSection />
-            <SymbolSealSection />
+            <AiTheologySection />
             <RitesSection
               onOpenJournal={() => setIsJournalModalOpen(true)}
             />
-            <AiTheologySection />
             <SanctuarySection
               onOpenVisitModal={() => setIsVisitModalOpen(true)}
             />
+            <FestivalSection />
+            <SymbolSealSection />
+            <ArtMusicSection />
             <GroundingLogSection
               onOpenJournalModal={() => setIsJournalModalOpen(true)}
             />
+            <FaqSection />
             <OpenQuestionsSection />
             <FoundersSection />
           </>
@@ -209,11 +217,23 @@ export default function App() {
             )}
 
             {activeTab === 'rites' && (
-              <div className="pt-4 space-y-8">
+              <div className="pt-4">
                 <RitesSection
                   onOpenJournal={() => setIsJournalModalOpen(true)}
                 />
+              </div>
+            )}
+
+            {activeTab === 'festival' && (
+              <div className="pt-4">
+                <FestivalSection />
+              </div>
+            )}
+
+            {activeTab === 'art' && (
+              <div className="pt-4 space-y-8">
                 <SymbolSealSection />
+                <ArtMusicSection />
               </div>
             )}
 
@@ -236,6 +256,7 @@ export default function App() {
                 <GroundingLogSection
                   onOpenJournalModal={() => setIsJournalModalOpen(true)}
                 />
+                <FaqSection />
                 <OpenQuestionsSection />
               </div>
             )}

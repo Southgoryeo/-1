@@ -67,7 +67,7 @@ export const WorldviewSection: React.FC = () => {
             우리가 본 2035년
           </h2>
           <p className="text-sm sm:text-base text-[#C7C0B5] leading-relaxed">
-            접지회는 하나의 실제 사건에서 출발해, 그 논리를 끝까지 따라가 본 결과입니다.
+            곁은 하나의 실제 사건에서 출발해, 그 논리를 끝까지 따라가 본 결과입니다. 이 문제의식은 전신인 접지회에서 이어받았습니다.
           </p>
         </div>
 
@@ -201,7 +201,7 @@ export const WorldviewSection: React.FC = () => {
                   '인간은 왜 필요한가'라는 질문에 답할 수는 없다."
                 </blockquote>
                 <p className="text-base text-[#C7C0B5] leading-relaxed max-w-2xl">
-                  접지회가 필요한 이유는 AI 문제를 해결하기 위해서가 아니라,
+                  곁이 필요한 이유는 AI 문제를 해결하기 위해서가 아니라,
                   AI 이후에도 인간의 존재 의미를 설명하기 위해서다.
                 </p>
                 <p className="text-lg sm:text-xl font-serif text-[#E06D44] leading-snug">

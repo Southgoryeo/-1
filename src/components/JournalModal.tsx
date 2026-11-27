@@ -10,18 +10,18 @@ interface JournalModalProps {
 
 export const JournalModal: React.FC<JournalModalProps> = ({ isOpen, onClose, onAddLog }) => {
   const [name, setName] = useState('');
-  const [role, setRole] = useState<'접지자' | '동행자' | '방문인'>('방문인');
-  const [category, setCategory] = useState<'수선과 노동' | '직접 쓴 말' | '돌봄과 접촉' | '정전의 시간' | '감당의 참회'>('수선과 노동');
+  const [role, setRole] = useState<'곁사람' | '동행자' | '방문인'>('방문인');
+  const [category, setCategory] = useState<'받은 온기' | '건넨 온기' | '마음의 말' | '온전한 저녁' | '다시 말하기'>('받은 온기');
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
-  const [resistanceFelt, setResistanceFelt] = useState('');
+  const [nextWarmth, setNextWarmth] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   if (!isOpen) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title.trim() || !content.trim() || !resistanceFelt.trim()) return;
+    if (!title.trim() || !content.trim() || !nextWarmth.trim()) return;
 
     // Local date, not UTC, so early-morning entries are not dated the day before
     const now = new Date();
@@ -29,13 +29,13 @@ export const JournalModal: React.FC<JournalModalProps> = ({ isOpen, onClose, onA
 
     const newLog: GroundingLog = {
       id: `user-log-${now.getTime()}`,
-      name: name.trim() || '무명의 접지자',
+      name: name.trim() || '이름 없는 곁사람',
       role,
       date: `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}`,
       category,
       title: title.trim(),
       content: content.trim(),
-      resistanceFelt: resistanceFelt.trim(),
+      nextWarmth: nextWarmth.trim(),
       verified: true,
       sealColor: '#D95328'
     };
@@ -64,13 +64,13 @@ export const JournalModal: React.FC<JournalModalProps> = ({ isOpen, onClose, onA
         {/* Modal Header */}
         <div className="space-y-1">
           <div className="text-xs font-mono text-[#D95328] uppercase">
-            제1의례 실천 — 일상 접지록 (接地錄)
+            생활 기도 — 오늘의 닿음 (3분)
           </div>
           <h3 className="text-2xl font-serif text-[#F4F0E8]">
-            대신 시키지 않고 직접 한 일 기록하기
+            오늘 나에게 닿은 것은 무엇이었나요?
           </h3>
           <p className="text-xs text-[#8C8479] leading-relaxed">
-            AI 프롬프트나 자동화에 넘기지 않고, 오늘 당신의 몸과 손으로 감당한 저항을 진실하게 적습니다.
+            오늘을 잘 보냈는지 평가하지 않습니다. 아무것도 떠오르지 않아도 괜찮고, 기록은 선택입니다. 남긴 기록은 이 브라우저에만 저장됩니다.
           </p>
         </div>
 
@@ -80,10 +80,10 @@ export const JournalModal: React.FC<JournalModalProps> = ({ isOpen, onClose, onA
               <Check size={24} />
             </div>
             <h4 className="text-xl font-serif text-[#F4F0E8]">
-              접지록이 대지에 기록되었습니다
+              오늘도 살아낸 당신의 하루에 온기를 보냅니다
             </h4>
             <p className="text-xs text-[#8C8479]">
-              당신의 손바닥에 남은 저항의 흔적을 영원히 기억합니다.
+              오늘도 당신의 곁에.
             </p>
           </div>
         ) : (
@@ -92,13 +92,13 @@ export const JournalModal: React.FC<JournalModalProps> = ({ isOpen, onClose, onA
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-mono text-[#8C8479] block mb-1">
-                  기록자 성명 / 호
+                  이름 또는 별칭 (선택)
                 </label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="예: 박은수"
+                  placeholder="비워 두어도 됩니다"
                   className="w-full px-3 py-2 bg-[#141312] border border-[#2D2A26] text-sm text-[#F4F0E8] focus:border-[#D95328] focus:outline-none"
                 />
               </div>
@@ -112,27 +112,27 @@ export const JournalModal: React.FC<JournalModalProps> = ({ isOpen, onClose, onA
                   onChange={(e) => setRole(e.target.value as any)}
                   className="w-full px-3 py-2 bg-[#141312] border border-[#2D2A26] text-sm text-[#F4F0E8] focus:border-[#D95328] focus:outline-none"
                 >
-                  <option value="방문인">방문인 (성찰자)</option>
-                  <option value="접지자">접지자 (입교 신도)</option>
-                  <option value="동행자">동행자 (성사 봉사자)</option>
+                  <option value="방문인">방문인</option>
+                  <option value="곁사람">곁사람</option>
+                  <option value="동행자">동행자</option>
                 </select>
               </div>
             </div>
 
             <div>
               <label className="text-xs font-mono text-[#8C8479] block mb-1">
-                접지 영역 (분류)
+                오늘의 닿음 (분류)
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as any)}
                 className="w-full px-3 py-2 bg-[#141312] border border-[#2D2A26] text-sm text-[#F4F0E8] focus:border-[#D95328] focus:outline-none"
               >
-                <option value="수선과 노동">수선과 노동 (손수 고치고 만든 일)</option>
-                <option value="직접 쓴 말">직접 쓴 말 (대필 없는 사과·고백)</option>
-                <option value="돌봄과 접촉">돌봄과 접촉 (손으로 어루만진 온기)</option>
-                <option value="정전의 시간">정전의 시간 (기기를 끄고 마주한 침묵)</option>
-                <option value="감당의 참회">감당의 참회 (기계 탓하지 않은 실패 고백)</option>
+                <option value="받은 온기">받은 온기</option>
+                <option value="건넨 온기">건넨 온기</option>
+                <option value="마음의 말">마음의 말</option>
+                <option value="온전한 저녁">온전한 저녁</option>
+                <option value="다시 말하기">다시 말하기</option>
               </select>
             </div>
 
@@ -145,35 +145,35 @@ export const JournalModal: React.FC<JournalModalProps> = ({ isOpen, onClose, onA
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="예: 닳아버린 장화를 버리지 않고 고무 패치로 때우며"
+                placeholder="예: 퇴근길에 동료가 건넨 따뜻한 커피"
                 className="w-full px-3 py-2 bg-[#141312] border border-[#2D2A26] text-sm text-[#F4F0E8] focus:border-[#D95328] focus:outline-none"
               />
             </div>
 
             <div>
               <label className="text-xs font-mono text-[#8C8479] block mb-1">
-                구체적 행위 내용
+                오늘 나에게 닿은 것
               </label>
               <textarea
                 required
                 rows={4}
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
-                placeholder="자동화나 대필을 거부하고 스스로 시간을 들여 마주한 구체적 상황을 적어주십시오."
+                placeholder="누군가의 말, 따뜻한 밥, 창밖의 빛… 무엇이든 괜찮습니다."
                 className="w-full px-3 py-2 bg-[#141312] border border-[#2D2A26] text-sm text-[#F4F0E8] focus:border-[#D95328] focus:outline-none leading-relaxed"
               />
             </div>
 
             <div>
               <label className="text-xs font-mono text-[#D95328] block mb-1">
-                마찰과 저항의 감각 (온몸으로 느낀 촉각/피로/부끄러움의 실재)
+                내일 건넬 작은 온기 하나
               </label>
               <input
                 type="text"
                 required
-                value={resistanceFelt}
-                onChange={(e) => setResistanceFelt(e.target.value)}
-                placeholder="예: 접착제 냄새와 손가락 지문에 묻어 굳어버린 꺼칠한 고무의 감촉"
+                value={nextWarmth}
+                onChange={(e) => setNextWarmth(e.target.value)}
+                placeholder="예: 오랜만에 친구에게 안부 문자 보내기"
                 className="w-full px-3 py-2 bg-[#141312] border border-[#2D2A26] text-sm text-[#F4F0E8] focus:border-[#D95328] focus:outline-none"
               />
             </div>
@@ -184,14 +184,27 @@ export const JournalModal: React.FC<JournalModalProps> = ({ isOpen, onClose, onA
                 onClick={onClose}
                 className="px-4 py-2 text-xs text-[#8C8479] hover:text-white cursor-pointer"
               >
-                취소
+                닫기
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSubmitted(true);
+                  setTimeout(() => {
+                    setSubmitted(false);
+                    onClose();
+                  }, 1600);
+                }}
+                className="px-4 py-2 border border-[#3E3A34] hover:border-[#8C8479] text-xs text-[#E0DDD5] hover:text-white cursor-pointer"
+              >
+                기록하지 않고 마치기
               </button>
               <button
                 type="submit"
                 className="px-6 py-2.5 bg-[#D95328] hover:bg-[#C2451C] text-white text-xs font-medium tracking-wide transition-colors cursor-pointer flex items-center gap-2"
               >
                 <Feather size={14} />
-                <span>장문 날인 및 접지 등록</span>
+                <span>기록 남기기</span>
               </button>
             </div>
 

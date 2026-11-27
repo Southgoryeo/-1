@@ -35,7 +35,7 @@ export const GroundedEmblem: React.FC<EmblemProps> = ({
     <div 
       className={`inline-flex flex-col items-center select-none ${interactive ? 'cursor-pointer transition-transform hover:scale-105 active:scale-95' : ''} ${className}`}
       onClick={onClick}
-      title="접지회 성표 (장문과 접지선)"
+      title="곁의 상징 (열린 원과 접지선)"
     >
       <svg
         width={current.width}
@@ -58,31 +58,18 @@ export const GroundedEmblem: React.FC<EmblemProps> = ({
           )}
         </defs>
 
-        {/* The Disc: Sun / Palm of Contact (장문) */}
-        <circle
-          cx={cx}
-          cy={cy}
-          r={current.circleR}
-          fill={`url(#emblem-grad-${size})`}
-          filter={withGlow ? `url(#glow-${size})` : undefined}
-          className="transition-all duration-300"
-        />
-
-        {/* Subtle Palm Texture Rings inside the disc */}
-        <path
-          d={`M ${cx - current.circleR * 0.45} ${cy + current.circleR * 0.2} C ${cx - current.circleR * 0.2} ${cy - current.circleR * 0.3}, ${cx + current.circleR * 0.2} ${cy - current.circleR * 0.3}, ${cx + current.circleR * 0.45} ${cy + current.circleR * 0.2}`}
-          stroke="rgba(255,255,255,0.22)"
-          strokeWidth="1.2"
-          strokeLinecap="round"
-          fill="none"
-        />
-        <path
-          d={`M ${cx - current.circleR * 0.3} ${cy + current.circleR * 0.4} C ${cx - current.circleR * 0.1} ${cy}, ${cx + current.circleR * 0.1} ${cy}, ${cx + current.circleR * 0.3} ${cy + current.circleR * 0.4}`}
-          stroke="rgba(255,255,255,0.18)"
-          strokeWidth="1.1"
-          strokeLinecap="round"
-          fill="none"
-        />
+        {/* 열린 원: 위쪽에 틈을 남긴 두 곡선. 틈은 아직 오지 않은 사람의 자리 */}
+        {[-1, 1].map((side) => (
+          <path
+            key={side}
+            d={`M ${cx + side * current.circleR * 0.2419} ${cy - current.circleR * 0.9703} A ${current.circleR} ${current.circleR} 0 0 ${side > 0 ? 1 : 0} ${cx + side * current.circleR * 0.0698} ${cy + current.circleR * 0.9976}`}
+            stroke={`url(#emblem-grad-${size})`}
+            strokeWidth={size === 'sm' ? 3 : size === 'md' ? 5 : size === 'lg' ? 8 : 11}
+            strokeLinecap="round"
+            fill="none"
+            filter={withGlow ? `url(#glow-${size})` : undefined}
+          />
+        ))}
 
         {/* The Grounding Wire (접지선 - 수직선) */}
         <line

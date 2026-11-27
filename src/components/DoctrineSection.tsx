@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
 import { CORE_DOCTRINES, DISCERNING_SCENARIOS } from '../data/groundedData';
-import { CheckCircle2, AlertTriangle, ShieldCheck, HelpCircle, Layers, ArrowRight, Zap, RefreshCw } from 'lucide-react';
+import { AlertTriangle, ShieldCheck, RefreshCw } from 'lucide-react';
 
 export const DoctrineSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'creed' | 'friction' | 'sin' | 'salvation' | 'grace'>('creed');
-  
+
   // State for Discerning interactive tool
   const [selectedScenarioId, setSelectedScenarioId] = useState<string>(DISCERNING_SCENARIOS[1].id);
   const [userGuess, setUserGuess] = useState<'innocent' | 'sin' | null>(null);
   const [showResult, setShowResult] = useState<boolean>(false);
 
   const selectedScenario = DISCERNING_SCENARIOS.find(s => s.id === selectedScenarioId) || DISCERNING_SCENARIOS[0];
-  const guessedCorrectly = (userGuess === 'sin') === selectedScenario.isDelegationSin;
+  const guessedCorrectly = (userGuess === 'sin') === selectedScenario.isAvoidance;
 
   const handleScenarioChange = (id: string) => {
     setSelectedScenarioId(id);
@@ -24,21 +24,24 @@ export const DoctrineSection: React.FC = () => {
     setShowResult(true);
   };
 
+  const { humanView, godView, originalSin, salvation, grace } = CORE_DOCTRINES;
+
   return (
     <section id="doctrine" className="py-24 border-b border-[#2C2925] bg-[#161514]">
       <div className="max-w-6xl mx-auto px-6">
-        
+
         {/* Section Header */}
         <div className="max-w-3xl mb-14 space-y-3">
           <div className="text-xs font-mono text-[#D95328] tracking-widest uppercase">
-            PART 2 — 무엇을 믿는가 · 중심 교리
+            PART 2 — 우리가 믿는 것 · 중심 교리
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif text-[#F4F0E8] font-medium leading-tight">
-            마찰의 신관과 대리죄의 경계
+            닿음의 신관과 존재의 존엄
           </h2>
           <p className="text-sm sm:text-base text-[#9E968A] leading-relaxed">
-            인간은 능력으로 인간인 것이 아니라, 감당함으로써 인간입니다. 
-            기계에 넘길 수 없는 책임의 무게를 밝히는 접지회의 5대 교리를 살핍니다.
+            인간은 존재 자체로 존엄하고, 서로의 삶에 닿으며 그 의미를 경험합니다.
+            접지회의 문제의식과 책임 윤리는 이어가되, 책임을 가치를 증명하는 조건이 아니라 서로를 돌보는 방식으로 다시 읽은 곁의 다섯 가지 교리입니다.
+            가르침은 전승 문헌 《닿음의 책》에 모여 있습니다.
           </p>
         </div>
 
@@ -46,10 +49,10 @@ export const DoctrineSection: React.FC = () => {
         <div className="flex flex-wrap gap-2 md:gap-8 border-b border-[#2C2925] pb-3 mb-12">
           {[
             { id: 'creed', label: '01. 인간관과 중심 명제' },
-            { id: 'friction', label: '02. 신관 : 마찰 (摩擦)' },
-            { id: 'sin', label: '03. 원죄 : 대리죄 (판별기)' },
-            { id: 'salvation', label: '04. 구원(접지)과 타락(부유)' },
-            { id: 'grace', label: '05. 은총 : 임재와 대행의 성사' },
+            { id: 'friction', label: '02. 신관 : 닿음' },
+            { id: 'sin', label: '03. 책임 회피 (판별기)' },
+            { id: 'salvation', label: '04. 구원(다시 닿음)과 부유' },
+            { id: 'grace', label: '05. 은총 : 임재와 함께 감당하는 성사' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -68,62 +71,64 @@ export const DoctrineSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Tab 1: Creed & Human View (Slide 5 & 6) */}
+        {/* Tab 1: Creed & Human View */}
         {activeTab === 'creed' && (
           <div className="space-y-12">
-            
+
             {/* Banner Statement */}
             <div className="p-8 md:p-12 bg-[#1C1A18] border border-[#2D2A26] space-y-4">
               <div className="text-xs font-mono text-[#D95328] tracking-widest uppercase">
                 핵심 신조 (THE FIRST PRINCIPLE)
               </div>
               <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#F4F0E8] leading-tight font-medium">
-                기계는 대신할 수 있다.<br className="hidden sm:inline" /> 그러나 책임질 수는 없다.
+                무엇도 증명하지 않아도,<br className="hidden sm:inline" /> 당신은 소중합니다.
               </h3>
               <p className="text-lg text-[#C7C0B5] font-light max-w-2xl pt-2">
-                인간은 지능의 우월함이나 생산성으로 인간인 것이 아니라, 
-                자신의 행위가 초래한 결과를 <strong className="text-[#E06D44] font-normal">몸으로 감당함으로써</strong> 비로소 인간입니다.
+                인간의 존엄은 생산성, 지능, 자립 능력, 성취와 무관합니다.
+                책임은 인간의 가치를 증명하는 조건이 아니라, <strong className="text-[#E06D44] font-normal">이미 존엄한 인간이 서로를 돌보는 방식</strong>입니다.
+              </p>
+              <p className="text-sm text-[#9E968A] leading-relaxed max-w-2xl pt-2 border-t border-[#2C2925]">
+                왜 AI 시대에도 종교인가: AI는 더 빠르고 정확한 답을 낼 수 있지만, '실패해도 나는 존엄한가', '사랑하는 사람이 떠난 뒤 어떻게 살아가는가'에
+                하나의 최종적인 답을 보장하지 않습니다. 곁은 기술을 멈추려는 종교가 아니라, 당신의 존재 이유까지 답으로 환산할 필요는 없다고 말하는 종교입니다.
               </p>
             </div>
 
-            {/* AI vs Human Contrast Table (Slide 6) */}
+            {/* AI vs Human Contrast Table */}
             <div className="space-y-4">
               <h4 className="text-lg font-serif text-[#EBE6DF]">
-                인간관 — 접지된 존재 (접촉과 흔적의 대조)
+                {humanView.title}
               </h4>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#2D2A26] border border-[#2D2A26]">
-                
+
                 {/* AI Column */}
                 <div className="bg-[#191716] p-8 space-y-4">
                   <div className="flex items-center justify-between text-xs font-mono text-[#8C8479]">
                     <span>A I / MACHINE</span>
-                    <span>결과 (OUTCOME)</span>
+                    <span>일 (WORK)</span>
                   </div>
-                  <h5 className="text-2xl font-serif text-[#A8A29A]">결과를 손쉽게 생성한다</h5>
+                  <h5 className="text-2xl font-serif text-[#A8A29A]">일을 대신할 수 있다</h5>
                   <p className="text-sm text-[#8C8479] leading-relaxed">
-                    실패해도 부끄럽지 않고, 성공해도 자랑스럽지 않다.
-                    고통도, 땀도, 손톱 밑의 때도 남지 않는다. 
-                    아무것도 감당하지 않으므로 세계에 빚진 것도 없다.
+                    {humanView.aiComparison.aiDesc}
                   </p>
                   <div className="pt-4 border-t border-[#262421] text-xs text-[#736C63] font-mono">
-                    무고(無辜) · 무책(無責) · 무체(無體)
+                    도구 · 보조 · 무구자(無咎者)
                   </div>
                 </div>
 
                 {/* Human Column */}
                 <div className="bg-[#1C1917] p-8 space-y-4 border-t md:border-t-0 md:border-l border-[#2D2A26]">
                   <div className="flex items-center justify-between text-xs font-mono text-[#D95328]">
-                    <span>인간 / 接地者</span>
-                    <span>과정과 책임 (PROCESS & DUTY)</span>
+                    <span>인간 / 곁사람</span>
+                    <span>존재 (BEING)</span>
                   </div>
-                  <h5 className="text-2xl font-serif text-[#F4F0E8]">흔적을 몸으로 감당한다</h5>
+                  <h5 className="text-2xl font-serif text-[#F4F0E8]">존재 자체로 존엄하다</h5>
                   <p className="text-sm text-[#C7C0B5] leading-relaxed">
-                    힘을 들이고 · 실패하고 · 다치고 · 시간이 지나고 ·
-                    육체에 지워지지 않는 흔적을 남기고 · 그 모든 결과의 무게를 직접 짊어진다.
+                    {humanView.aiComparison.humanDesc} 누구와도 관계를 맺지 못하는 순간에도 존엄은 그대로이며,
+                    돌봄을 받는 사람도 돌보는 사람과 똑같이 소중합니다.
                   </p>
                   <div className="pt-4 border-t border-[#2D2A26] flex items-center gap-2 text-xs text-[#E06D44] font-medium">
-                    <span>인간의 실존 = 실재에 남긴 흉터와 책임</span>
+                    <span>{humanView.theme}</span>
                   </div>
                 </div>
 
@@ -133,41 +138,35 @@ export const DoctrineSection: React.FC = () => {
           </div>
         )}
 
-        {/* Tab 2: God View / Friction (Slide 7) */}
+        {/* Tab 2: God View / 닿음 */}
         {activeTab === 'friction' && (
           <div className="space-y-10">
             <div className="p-8 md:p-12 bg-[#1C1A18] border border-[#2D2A26] space-y-6">
-              
+
               <div className="text-xs font-mono text-[#D95328] tracking-widest uppercase">
-                창세 (創世) 와 신관 (神觀)
+                창세 신화 「처음의 닿음」 와 신관 (神觀)
               </div>
 
               <blockquote className="text-xl sm:text-2xl md:text-3xl font-serif text-[#F4F0E8] leading-relaxed border-l-2 border-[#D95328] pl-6 py-1">
-                「태초에 저항이 없었고, 그러므로 아무것도 서로를 붙잡지 못했으며, 형태도 없었다. 
-                <span className="text-[#E06D44]"> 마찰이 생기자 비로소 사물이 서로를 붙들었고, 세계는 형태를 얻었다.</span>」
+                「태초에 모든 것은 홀로 있었다. 하나가 다른 하나의 곁에 머물렀을 때, 처음으로 사이가 생겼다.
+                <span className="text-[#E06D44]"> 그러므로 세계는 완벽한 하나가 아니라, 서로에게 닿는 수많은 존재로 이루어졌다.</span>」
               </blockquote>
+              <p className="text-xs text-[#8C8479]">상징적 창작 서사이며 과학적 우주 생성 설명이 아닙니다.</p>
+
+              <p className="text-sm text-[#C7C0B5] leading-relaxed max-w-3xl">
+                {godView.essence} 접지회의 신관이던 마찰은 버리지 않고, 닿음의 한 형태로 이어받았습니다.
+              </p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-[#2C2925]">
-                <div className="space-y-2">
-                  <div className="text-sm font-serif text-[#E0DDD5]">아부하지 않는다</div>
-                  <p className="text-xs text-[#8C8479] leading-relaxed">
-                    세계의 물리 법칙은 인간의 기분을 달래려 거짓 친절을 베풀지 않습니다. 
-                    못은 망치에 맞아야만 박힙니다.
-                  </p>
-                </div>
-                <div className="space-y-2">
-                  <div className="text-sm font-serif text-[#E0DDD5]">거짓말하지 않는다</div>
-                  <p className="text-xs text-[#8C8479] leading-relaxed">
-                    생성형 AI처럼 그럴듯한 환각(Hallucination)을 지어내지 않습니다. 
-                    돌멩이의 단단함과 칼날의 베임은 언제나 진실합니다.
-                  </p>
-                </div>
-                <div className="space-y-2">
-                  <div className="text-sm font-serif text-[#E0DDD5]">프롬프트로 조작되지 않는다</div>
-                  <p className="text-xs text-[#8C8479] leading-relaxed">
-                    어떤 세련된 수식어나 명령어를 입력해도 차가운 흙과 타인의 마음은 단숨에 변하지 않습니다.
-                  </p>
-                </div>
+                {godView.traits.map((trait) => {
+                  const [name, rest] = trait.split(' (');
+                  return (
+                    <div key={name} className="space-y-2">
+                      <div className="text-sm font-serif text-[#E0DDD5]">{name}</div>
+                      <p className="text-xs text-[#8C8479] leading-relaxed">{rest.replace(/\)$/, '')}</p>
+                    </div>
+                  );
+                })}
               </div>
 
             </div>
@@ -176,68 +175,68 @@ export const DoctrineSection: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8 bg-[#181615] border border-[#2D2A26]">
               <div className="space-y-3">
                 <div className="text-xs font-mono text-[#D95328] uppercase tracking-wider">
-                  접지회의 기도 (祈禱)
+                  곁의 기도 (祈禱)
                 </div>
                 <h4 className="text-xl font-serif text-[#F4F0E8]">
-                  세계에 직접 손을 대는 것
+                  귀 기울이고, 작은 돌봄을 고르는 것
                 </h4>
                 <p className="text-sm text-[#9E968A] leading-relaxed">
-                  눈을 감고 읊조리는 허공의 주문이 아닙니다. 
-                  고장 난 보일러 밸브에 렌치를 걸고, 어지러운 방을 걸레로 닦으며, 
-                  하기 싫은 어려운 사과를 상대방의 눈을 보고 직접 입으로 내뱉는 구체적 행위가 기도입니다.
+                  {godView.prayerVsResponse.prayer}
                 </p>
               </div>
 
               <div className="space-y-3 border-t md:border-t-0 md:border-l border-[#2C2925] md:pl-8 pt-6 md:pt-0">
                 <div className="text-xs font-mono text-[#D95328] uppercase tracking-wider">
-                  신의 응답 (應答)
+                  세계의 응답 (應答)
                 </div>
                 <h4 className="text-xl font-serif text-[#F4F0E8]">
-                  저항이 곧 응답이다
+                  모든 응답이 닿음이다
                 </h4>
                 <p className="text-sm text-[#9E968A] leading-relaxed">
-                  손바닥이 아프고, 물집이 터지고, 상대방이 냉담하게 화를 내며 돌아서고, 
-                  일이 내 뜻대로 한 번에 되지 않는 그 모든 <strong>저항(Resistance)</strong> 자체가 
-                  세계가 나를 살아있는 존재로 인정하고 돌려주는 정직한 신의 응답입니다.
+                  {godView.prayerVsResponse.response} 다만 곁은 불행이나 질병을 신성의 메시지로 강요하거나,
+                  고통에 특별한 목적이 있다고 단정하지 않습니다.
                 </p>
               </div>
             </div>
 
+            <p className="text-center text-lg font-serif text-[#E06D44]">
+              "신성은 멀리에서 명령하지 않는다. 우리가 서로에게 진심으로 응답할 때, 그 사이에서 발견된다."
+            </p>
+
           </div>
         )}
 
-        {/* Tab 3: Delegation Sin & Interactive Discerner (Slide 9) */}
+        {/* Tab 3: 책임 회피 & Interactive Discerner */}
         {activeTab === 'sin' && (
           <div className="space-y-12">
-            
-            {/* Sin Definition Header */}
+
+            {/* Definition Header */}
             <div className="p-8 bg-[#1C1A18] border border-[#2D2A26] space-y-4">
               <div className="text-xs font-mono text-[#D95328] tracking-widest uppercase">
-                원죄 (ORIGINAL SIN)
+                죄 (SIN) — 접지회의 대리죄를 다시 읽다
               </div>
               <h3 className="text-3xl font-serif text-[#F4F0E8]">
-                원죄 — 대리죄 (代理罪)
+                {originalSin.title}
               </h3>
               <p className="text-lg font-serif text-[#E06D44]">
-                "죄는 기술이 아니라, 책임을 넘기는 것이다."
+                "{originalSin.quote}"
               </p>
               <p className="text-sm text-[#A8A29A] leading-relaxed max-w-2xl font-light">
-                자신이 마땅히 겪고 감당해야 할 윤리적 판단, 관계적 행위, 부끄러움과 책임의 무게를 
-                단순히 편리함을 이유로 타자나 기계에 넘기는 행위. 접지회는 기술 자체를 배척하는 것이 아니라 
-                <span className="text-white"> 책임의 대리화(delegation of responsibility)</span>를 가장 경계합니다.
+                {originalSin.definition} 외로움, 우울, 질병, 휴식, 그리고 AI 사용 자체는 죄가 아닙니다.
+                자기 삶에서 멀어진 <span className="text-white">부유(浮遊)</span>는 비난할 대상이 아니라 돌아갈 길이 필요한 상태입니다.
               </p>
             </div>
 
             {/* Interactive Discerning Tool */}
             <div className="p-8 bg-[#191716] border border-[#2D2A26] space-y-6">
-              
+
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#2C2925] pb-4">
                 <div>
                   <h4 className="text-xl font-serif text-[#F4F0E8]">
-                    대리죄 판별기 (代理罪 判別器)
+                    책임 회피 판별기
                   </h4>
                   <p className="text-xs text-[#8C8479] mt-1">
-                    일상의 행위가 도구적 편의인지, 영혼을 파는 대리죄인지 신학적으로 분별합니다.
+                    일상의 행위가 도구의 활용이나 함께 감당하는 일인지, 책임을 떠넘기는 일인지 분별해 봅니다.
                   </p>
                 </div>
                 <div className="text-xs font-mono text-[#D95328]">
@@ -276,48 +275,48 @@ export const DoctrineSection: React.FC = () => {
                 {!showResult ? (
                   <div className="space-y-4 pt-4 border-t border-[#2C2925]">
                     <p className="text-sm text-[#C7C0B5]">
-                      이 행위는 접지회의 교리상 어디에 해당할까요? 당신의 양심으로 판단해 보십시오.
+                      이 행위는 곁의 교리에서 어디에 해당할까요? 스스로 판단해 보세요.
                     </p>
                     <div className="flex flex-wrap gap-4">
                       <button
                         onClick={() => handleGuess('innocent')}
                         className="px-6 py-3 border border-[#3E3A34] hover:border-[#8C8479] text-[#E0DDD5] hover:text-white text-sm cursor-pointer transition-colors"
                       >
-                        죄가 아님 (도구적 편의)
+                        책임 회피가 아니다
                       </button>
                       <button
                         onClick={() => handleGuess('sin')}
                         className="px-6 py-3 bg-[#8C2C16] hover:bg-[#A8351B] text-white text-sm cursor-pointer transition-colors"
                       >
-                        대리죄임 (책임의 위임)
+                        책임 회피다
                       </button>
                     </div>
                   </div>
                 ) : (
                   <div className="space-y-6 pt-4 border-t border-[#2C2925] animate-fadeIn">
                     <div className="flex items-center gap-3">
-                      {selectedScenario.isDelegationSin ? (
+                      {selectedScenario.isAvoidance ? (
                         <div className="flex items-center gap-2 text-[#E06D44] font-serif text-lg">
                           <AlertTriangle size={20} />
-                          <span>판정 : 대리죄 (代理罪) 에 해당합니다</span>
+                          <span>판정 : 책임 회피에 해당할 수 있습니다</span>
                         </div>
                       ) : (
                         <div className="flex items-center gap-2 text-[#7EBF8E] font-serif text-lg">
                           <ShieldCheck size={20} />
-                          <span>판정 : 죄가 아닙니다 (도구적 활용 또는 은총)</span>
+                          <span>판정 : 책임 회피가 아닙니다 (도구의 활용 또는 함께 감당함)</span>
                         </div>
                       )}
                     </div>
 
                     <p className="text-xs font-mono text-[#8C8479]">
                       {guessedCorrectly
-                        ? '당신의 분별은 교단의 판정과 같았습니다.'
-                        : '당신의 분별은 교단의 판정과 달랐습니다.'}
+                        ? '당신의 판단은 곁의 해설과 같았습니다.'
+                        : '당신의 판단은 곁의 해설과 달랐습니다. 다른 시각도 열려 있습니다.'}
                     </p>
 
                     <div className="p-4 bg-[#181615] border border-[#2D2A26] space-y-2 text-sm text-[#C7C0B5] leading-relaxed">
                       <div className="text-xs font-mono text-[#8C8479] uppercase">
-                        교단 해설 (THEOLOGICAL COMMENTARY)
+                        곁의 해설 (COMMENTARY)
                       </div>
                       <p>{selectedScenario.theologyExplanation}</p>
                     </div>
@@ -343,60 +342,56 @@ export const DoctrineSection: React.FC = () => {
           </div>
         )}
 
-        {/* Tab 4: Salvation & Fall (Slide 10) */}
+        {/* Tab 4: Salvation & Drift */}
         {activeTab === 'salvation' && (
           <div className="space-y-8">
             <div className="p-8 md:p-12 bg-[#1C1A18] border border-[#2D2A26] space-y-4">
               <div className="text-xs font-mono text-[#D95328] tracking-widest uppercase">
-                구원과 타락의 현세론
+                구원관 — 접지의 재해석
               </div>
               <h3 className="text-3xl sm:text-4xl font-serif text-[#F4F0E8]">
-                지옥은 지금 떠 있는 상태 그 자체다
+                구원은 지금의 삶에서 시작된다
               </h3>
               <p className="text-sm text-[#9E968A] leading-relaxed max-w-2xl">
-                접지회에는 내세나 천국, 지옥과 같은 사후세계 개념이 없습니다. 
-                구원과 타락은 죽은 뒤 가는 어떤 장소가 아니라, 지금 이 순간 대지에 발을 디디고 있는가의 궁극적 실존 상태입니다.
+                곁의 구원은 죽은 뒤 천국에 가는 것이 아니라, 지금 존재의 존엄을 받아들이고 자신과 세계, 다른 존재와의 관계를 회복하는 경험입니다.
+                한 번에 완성되는 성취가 아니며, 사람은 고립과 연결 사이를 오가다 다시 돌아올 수 있습니다.
+                지속되는 슬픔이나 치료가 필요한 질병은 구원 실패의 증거가 아니며, 공동체는 필요할 때 의료·상담·복지 지원과 연결하되 이를 대신하지 않습니다.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              
-              {/* Fall (부유 浮遊) */}
+
+              {/* Drift (부유 浮遊) */}
               <div className="p-8 bg-[#181615] border border-[#2C2925] space-y-4">
                 <div className="flex items-center justify-between text-xs font-mono text-[#8C8479]">
-                  <span>타락 (FALL) · 속 (俗)</span>
-                  <span>부유 (浮遊)</span>
+                  <span>멀어짐 (DRIFT)</span>
+                  <span>{salvation.hell}</span>
                 </div>
                 <h4 className="text-2xl font-serif text-[#C7C0B5]">
-                  떠 있는 인간
+                  자기 삶에서 멀어진 인간
                 </h4>
                 <p className="text-sm text-[#9E968A] leading-relaxed">
-                  모든 것을 유리 화면 너머의 데이터로만 보고, 
-                  AI를 통해 판단하며, 타인을 통해 실행하고, 
-                  어떠한 실패나 마찰의 결과에도 몸으로 책임지지 않는 무중력 상태. 
-                  대지와 분리되어 과전압에 갇힌 채 방전되지 못하는 영혼의 불모지입니다.
+                  {salvation.hellDesc}
                 </p>
                 <div className="pt-4 border-t border-[#262421] text-xs text-[#736C63]">
-                  화면의 방관자 · 고통 없는 허기 · 실재감의 소멸
+                  해내야만 가치 있다는 느낌 · 혼자 감당해야 한다는 압박 · 결과로부터 도망치기
                 </div>
               </div>
 
-              {/* Salvation (접지 接地) */}
+              {/* Salvation (다시 닿음) */}
               <div className="p-8 bg-[#1E1B18] border border-[#D95328]/40 space-y-4">
                 <div className="flex items-center justify-between text-xs font-mono text-[#D95328]">
-                  <span>구원 (SALVATION) · 성 (聖)</span>
-                  <span>접지 (接地)</span>
+                  <span>구원 (SALVATION)</span>
+                  <span>{salvation.heaven}</span>
                 </div>
                 <h4 className="text-2xl font-serif text-[#F4F0E8]">
-                  세계의 일부가 된 인간
+                  다시 곁에 닿은 인간
                 </h4>
                 <p className="text-sm text-[#C7C0B5] leading-relaxed">
-                  "나는 세계의 단순한 관찰자가 아니라 세계의 일부이며, 
-                  내 손끝의 행위가 세계를 바꾸고 그 물리적 변화가 다시 나를 바꾼다." 
-                  대지에 단단히 서서 저항을 온몸으로 받아들이는 상태가 곧 구원입니다.
+                  {salvation.heavenDesc}
                 </p>
                 <div className="pt-4 border-t border-[#35312C] text-xs text-[#E06D44]">
-                  살아있는 접촉 · 손때 묻은 역사 · 대지와의 완전한 합일
+                  존재의 존엄 · 함께 감당하기 · 가능한 방식의 책임 · 새로운 관계
                 </div>
               </div>
 
@@ -404,7 +399,7 @@ export const DoctrineSection: React.FC = () => {
           </div>
         )}
 
-        {/* Tab 5: Grace (Slide 11) */}
+        {/* Tab 5: Grace */}
         {activeTab === 'grace' && (
           <div className="space-y-8">
             <div className="p-8 md:p-12 bg-[#1C1A18] border border-[#2D2A26] space-y-4">
@@ -412,49 +407,45 @@ export const DoctrineSection: React.FC = () => {
                 은총 (GRACE)
               </div>
               <h3 className="text-3xl sm:text-4xl font-serif text-[#F4F0E8]">
-                금기의 유일한 예외가 곧 이 종교의 자비다
+                도움을 받을 자격은 심사하지 않는다
               </h3>
               <p className="text-sm text-[#9E968A] leading-relaxed max-w-2xl">
-                원죄인 대리(책임의 전가)를 유일하게 무너뜨리는 사랑의 기적. 
-                노력으로 도달할 수 없이 무상으로 주어지는 접지회의 두 가지 은총입니다.
+                접지회의 위로와 대행의 성사를 종교의 중심으로 끌어올렸습니다.
+                노력이나 신앙 기간으로 얻는 것이 아니라 무상으로 주어지는 곁의 두 가지 은총입니다.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              
+
               {/* Immanence (임재) */}
               <div className="p-8 bg-[#181615] border border-[#2D2A26] space-y-4">
                 <div className="text-xs font-mono text-[#D95328]">
                   은총 1 · 臨在
                 </div>
                 <h4 className="text-2xl font-serif text-[#F4F0E8]">
-                  임재 (臨在)
+                  {grace.immanence.name}
                 </h4>
                 <p className="text-lg font-serif text-[#E06D44]">
-                  "내가 하는 게 아니라 손이 저절로 움직이는 순간"
+                  "예기치 않게 찾아오는 깊은 연결"
                 </p>
                 <p className="text-sm text-[#9E968A] leading-relaxed">
-                  기량이나 기술의 숙련만으로는 결코 닿을 수 없으며, 불현듯 은혜처럼 주어집니다. 
-                  대패질을 수십 년 한 노련한 목수에게도 오지 않는 날이 있고, 
-                  처음 흙을 만지는 자에게 홀연히 임하기도 하는 사물과의 무아지경입니다.
+                  {grace.immanence.desc} 오래 함께한 식탁에서도, 처음 만난 사람과의 짧은 대화에서도 홀연히 찾아올 수 있습니다.
                 </p>
               </div>
 
-              {/* Vicarious Sacrament (대행의 성사) */}
+              {/* 함께 감당하는 성사 */}
               <div className="p-8 bg-[#181615] border border-[#2D2A26] space-y-4">
                 <div className="text-xs font-mono text-[#D95328]">
-                  은총 2 · 代行의 聖事
+                  은총 2 · 함께 감당하는 성사
                 </div>
                 <h4 className="text-2xl font-serif text-[#F4F0E8]">
-                  대행 (代行) 의 성사
+                  {grace.vicariousSacrament.name}
                 </h4>
                 <p className="text-lg font-serif text-[#E06D44]">
-                  "감당할 수 없는 자를 위해 다른 신도가 대신 감당한다"
+                  "혼자 감당하지 않아도 되는 삶"
                 </p>
                 <p className="text-sm text-[#9E968A] leading-relaxed">
-                  자신의 죄나 파멸적 고통을 스스로 감당하지 못해 허공으로 떠오르려는 형제를 위해, 
-                  다른 신도가 기꺼이 그 짐을 대신 어깨에 메어줍니다. 
-                  대리는 최대의 죄이나, 오직 이 경우에만 죄가 아니라 신성한 은총과 겹장문(疊掌紋)으로 성화됩니다.
+                  {grace.vicariousSacrament.desc} 함께한 시간은 원할 때 겹장문(疊掌紋)으로 남깁니다.
                 </p>
               </div>
 

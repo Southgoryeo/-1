@@ -17,11 +17,11 @@ export const OriginSection: React.FC = () => {
             PART 1 — 왜 이 종교가 생겼는가
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif text-[#F4F0E8] font-medium leading-tight">
-            완벽한 복제의 허망함과 첫 번째 마찰
+            완벽한 복제 대신, 함께 먹는 한 끼
           </h2>
           <p className="text-sm sm:text-base text-[#9E968A] leading-relaxed">
-            디지털 공간에 정보와 데이터가 완전하게 보존될수록, 인간의 손은 실재와의 접촉을 잃어갔습니다.
-            접지회의 역사는 한 권의 파쇄된 책과 어머니의 피 묻은 식탁에서 시작되었습니다.
+            정보는 완전하게 복제되어도, 그것을 사이에 두고 함께했던 시간까지 돌아오지는 않습니다.
+            곁의 역사는 한 권의 파쇄된 책과, 첫곁 윤서온이 이웃과 함께 앉은 어머니의 식탁에서 시작되었습니다.
           </p>
         </div>
 
@@ -81,17 +81,17 @@ export const OriginSection: React.FC = () => {
                 {activeStoryIdx === 1 && (
                   <div className="mt-8 p-5 bg-[#221F1C] border border-[#38342F] space-y-3">
                     <div className="text-xs font-mono uppercase tracking-wider text-[#A89E90]">
-                      창교 신화의 두 가지 선언
+                      첫 번째 식탁이 남긴 두 문장
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                       <div className="p-3 bg-[#181615] border border-[#2D2925]">
                         <p className="text-sm font-serif text-[#F4F0E8]">
-                          "복제된 것은 물건이었지만, 복제되지 않은 것은 그 물건이 세계와 맺었던 관계였다."
+                          "혼자 고치지 못해도 괜찮아요. 같이 먹을 수 있으면 된 거죠." — 이웃
                         </p>
                       </div>
                       <div className="p-3 bg-[#181615] border border-[#2D2925]">
                         <p className="text-sm font-serif text-[#D95328]">
-                          "세계는 나에게 저항했고, 나는 그 저항에 응답했다."
+                          "세계는 나에게 저항했고, 나는 그 저항에 응답했다. 그리고 내가 응답할 수 없던 날, 누군가 나에게 응답해주었다." — 《닿음의 책》 1장
                         </p>
                       </div>
                     </div>
@@ -111,7 +111,7 @@ export const OriginSection: React.FC = () => {
                       <p className="font-serif text-[#E0DDD5]">이 장의 위치</p>
                       <p>
                         이것은 교리의 직접적 근거가 아니라 <strong>시대의 분위기</strong>입니다.
-                        기계가 모든 내용을 추출하고 본체를 태워버릴 때, 문명은 물질과 책임의 끈을 놓았습니다.
+                        이 장만 실제 사건이며, 이후의 연대기는 2035년을 배경으로 한 가상 설정입니다.
                       </p>
                       <p className="text-[#756E65] pt-2 border-t border-[#2C2925]">
                         출처: 2025 법원 공개 문서 및 언론 보도 (Project Panama)
@@ -121,13 +121,17 @@ export const OriginSection: React.FC = () => {
 
                   {activeStoryIdx === 1 && (
                     <div className="text-xs text-[#A8A29A] leading-relaxed space-y-3">
-                      <p className="font-serif text-[#E0DDD5]">첫 번째 접지 (初代 接地)</p>
+                      <p className="font-serif text-[#E0DDD5]">첫곁 윤서온 (가상 인물)</p>
                       <p>
-                        모든 교리의 근거가 되는 창교 사건입니다. 손가락을 베었을 때 흐른 피는 단순한 상처가 아니라,
-                        비로소 매끄러운 환각을 찢고 실재하는 세계의 저항과 물리적으로 체결된 계약이었습니다.
+                        1995년생, 창교 전 AI 기반 기억 복원 서비스 기획자. 기술에 익숙하고 합리적이지만
+                        남에게 도움을 청하는 데 서툴렀던 사람입니다. 매력의 중심은 무오류성이 아니라 변화의 과정입니다.
+                      </p>
+                      <p>
+                        첫곁은 신의 대리인이나 구원의 중개자가 아니라, 그 길을 처음 걸은 구성원입니다.
+                        그의 말도 비판하고 고칠 수 있으며, 재산·충성·개인정보를 바치는 의례는 없습니다.
                       </p>
                       <p className="text-[#D95328]">
-                        → 접지회는 모든 회원이 이 첫 번째 접지의 각성을 재현하기를 권면합니다.
+                        → 완벽한 사람이 아니라, 다시 곁을 찾은 사람.
                       </p>
                     </div>
                   )}
@@ -136,15 +140,15 @@ export const OriginSection: React.FC = () => {
                     <div className="text-xs text-[#A8A29A] leading-relaxed space-y-3">
                       <p className="font-serif text-[#E0DDD5]">부유(浮遊)의 고통</p>
                       <p>
-                        "내가 없어도 세상이 굴러간다"는 절망은 신의 침묵보다 차가웠습니다.
-                        인간의 쓸모는 생산성의 효율이 아니라, <strong>마찰 속에서 고통과 책임을 대신 져주는 행위</strong>에서 부활합니다.
+                        "내가 없어도 세상이 굴러간다"는 절망 앞에서, 접지회는 직접 감당하라고 말했습니다.
+                        곁은 책임을 버리지 않되 <strong>인간은 존재 자체로 존엄하며, 책임은 혼자 지는 짐이 아니라 서로를 돌보는 방식</strong>이라고 말합니다.
                       </p>
                     </div>
                   )}
                 </div>
 
                 <div className="p-4 bg-[#141312] border border-[#2B2824] text-xs text-[#8C8479]">
-                  <span className="text-[#D95328] font-mono">{current.year}</span> 접지회 교의문서고
+                  <span className="text-[#D95328] font-mono">{current.year}</span> 곁 교의문서고
                 </div>
               </div>
 

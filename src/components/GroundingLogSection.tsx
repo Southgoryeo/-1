@@ -34,7 +34,7 @@ export const GroundingLogSection: React.FC<GroundingLogSectionProps> = ({ onOpen
     return () => window.removeEventListener('storage', loadLogs);
   }, []);
 
-  const categories = ['전체', '수선과 노동', '직접 쓴 말', '돌봄과 접촉', '정전의 시간', '감당의 참회'];
+  const categories = ['전체', '받은 온기', '건넨 온기', '마음의 말', '온전한 저녁', '다시 말하기'];
 
   const filteredLogs = filterCategory === '전체' 
     ? logs 
@@ -48,13 +48,13 @@ export const GroundingLogSection: React.FC<GroundingLogSectionProps> = ({ onOpen
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl space-y-3">
             <div className="text-xs font-mono text-[#D95328] tracking-widest uppercase">
-              매일의 제1의례 — 일상 접지록 (接地錄)
+              매일의 생활 기도 — 오늘의 닿음 기록
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif text-[#F4F0E8] font-medium leading-tight">
-              대신 시킬 수 있었으나 직접 한 일
+              오늘 나에게 닿은 것, 내일 건넬 온기
             </h2>
             <p className="text-sm text-[#9E968A] leading-relaxed">
-              기계의 손을 빌리지 않고 나의 손과 말, 나의 시간으로 실재의 마찰을 감당한 신도들의 매일의 기록입니다.
+              오늘 받은 온기와 건넨 온기를 돌아보고, 내일의 작은 행동 하나를 적은 기록입니다. 아래 네 개는 가상 예시이며, 당신의 기록은 이 브라우저에만 저장되어 당신만 볼 수 있습니다.
             </p>
           </div>
 
@@ -63,7 +63,7 @@ export const GroundingLogSection: React.FC<GroundingLogSectionProps> = ({ onOpen
             className="px-5 py-3 bg-[#D95328] hover:bg-[#C2451C] text-white text-xs font-medium tracking-wide transition-colors cursor-pointer flex items-center gap-2 self-start md:self-auto shrink-0 shadow-sm"
           >
             <Feather size={14} />
-            <span>나의 접지록 남기기</span>
+            <span>오늘의 닿음 기록하기</span>
           </button>
         </div>
 
@@ -96,7 +96,7 @@ export const GroundingLogSection: React.FC<GroundingLogSectionProps> = ({ onOpen
             >
               {/* Corner Watermark Seal Indicator */}
               <div className="absolute top-4 right-4 w-9 h-9 rounded-full border border-[#D95328]/30 flex items-center justify-center pointer-events-none opacity-40">
-                <span className="text-[10px] font-serif text-[#D95328]">印</span>
+                <span className="text-[10px] font-serif text-[#D95328]">곁</span>
               </div>
 
               <div className="space-y-4">
@@ -121,10 +121,10 @@ export const GroundingLogSection: React.FC<GroundingLogSectionProps> = ({ onOpen
               {/* The Friction Felt in the Flesh */}
               <div className="pt-4 border-t border-[#262421] space-y-1">
                 <div className="text-[11px] font-mono text-[#D95328] uppercase">
-                  마찰과 저항의 감각 (몸이 감당한 흔적)
+                  내일 건넬 작은 온기
                 </div>
                 <p className="text-xs text-[#A8A29A] italic">
-                  "{log.resistanceFelt}"
+                  "{log.nextWarmth}"
                 </p>
               </div>
             </div>

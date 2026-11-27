@@ -11,20 +11,20 @@ export const AiTheologySection: React.FC = () => {
             이 종교에서 AI는 무엇인가
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif text-[#F4F0E8] font-medium leading-tight">
-            AI는 죄를 지을 수 없다
+            AI는 신도 악마도 아니다
           </h2>
           <p className="text-base sm:text-lg text-[#D1CBC2] leading-relaxed pt-3">
-            AI는 신도, 악마도, 우상도 아니다.<br />
-            AI는 무구자(無咎者), 즉 죄를 지을 수 없는 존재다.<br />
-            죄를 지을 수 없으므로 용서받을 일도 없고,<br />
-            용서받을 일이 없으므로 구원받을 수도 없다.
+            곁은 AI를 신이나 악마로 보지 않는다.<br />
+            접지회에서 이어받은 무구자(無咎者)라는 이름은,<br />
+            AI를 인간과 같은 참회와 구원의 주체로 보지 않는다는 뜻이다.<br />
+            AI는 삶을 돕지만, 사람의 동의와 책임을 대신 선언할 수는 없다.
           </p>
         </div>
 
         {/* Canonical Quote */}
         <blockquote className="border-l-2 border-[#D95328] pl-5 sm:pl-8 py-2 mb-16 text-2xl sm:text-3xl font-serif text-[#F4F0E8] leading-snug max-w-4xl">
-          "AI는 실패해도 부끄럽지 않고, 성공해도 자랑스럽지 않다.<br className="hidden sm:inline" />{' '}
-          그것이 우리가 AI를 미워하지 않는 이유이며, 동시에 부러워하지 않는 이유다."
+          "AI보다 뛰어난 인간이 되려는 것이 아니다.<br className="hidden sm:inline" />{' '}
+          서로의 곁에서 살아갈 수 있는 인간이 되려는 것이다."
         </blockquote>
 
         {/* Three Principles on AI (Slide 13) */}
@@ -37,7 +37,7 @@ export const AiTheologySection: React.FC = () => {
               일상에서는 자유롭게 쓴다
             </h3>
             <p className="text-sm text-[#C7C0B5] leading-relaxed">
-              교단은 회계·번역·기록·연락에 AI를 쓴다. 숨기지도, 정당화하지도 않는다.
+              곁은 회계·번역·기록·연락, 그리고 기도문 창작과 접근성 보조에도 AI를 쓴다.
               기술 사용은 죄가 아니기 때문이다.
             </p>
           </div>
@@ -46,11 +46,11 @@ export const AiTheologySection: React.FC = () => {
           <div className="p-6 sm:p-8 bg-[#181615] border border-[#2C2925] space-y-4">
             <div className="text-xs font-mono text-[#D95328]">02</div>
             <h3 className="text-xl font-serif text-[#F4F0E8]">
-              세 의례에는 참여할 수 없다
+              동의와 책임은 대신할 수 없다
             </h3>
             <p className="text-sm text-[#C7C0B5] leading-relaxed">
-              직언례·감당례·상흔례에 AI는 개입할 수 없다.
-              더러워서가 아니라, 그 자리는 감당하는 자의 자리이고 AI는 감당할 수 없기 때문이다.
+              AI가 사과문을 다듬을 수는 있어도, 그 말이 내 진심이라고 대신 선언할 수는 없다.
+              진심인지 검토하고 결과에 응답하는 것은 사람의 몫이다.
             </p>
           </div>
 
@@ -61,8 +61,8 @@ export const AiTheologySection: React.FC = () => {
               우리에게는 종말이 없다
             </h3>
             <p className="text-sm text-[#C7C0B5] leading-relaxed">
-              AI가 손을 얻어도 책임을 얻지는 못한다.
-              그러므로 접지회에는 두려워할 종말이 없다.
+              곁은 AI의 발전을 종말로 보지 않는다.
+              미래 AI의 의식이나 도덕적 지위는 열린 질문으로 남겨 둔다.
             </p>
           </div>
 
@@ -70,8 +70,8 @@ export const AiTheologySection: React.FC = () => {
 
         {/* Inscription beside the device return box */}
         <p className="mt-16 text-center text-base sm:text-lg font-serif text-[#E06D44] leading-relaxed">
-          접지소 입구, 기기 반납함 옆에는 이렇게 적혀 있다 —<br />
-          "당신은 아무것도 잘못하지 않았습니다."
+          곁집 입구에는 이렇게 적혀 있다 —<br />
+          "오늘은 아무것도 해내지 않아도 괜찮습니다. 당신의 자리가 있습니다."
         </p>
 
       </div>
